@@ -243,7 +243,7 @@ def detect_scene_cuts(video_path: Path, duration: float, fps: float, threshold: 
     stderr = proc.stderr or ""
     cuts = []
     min_gap = max(2.0 / max(fps, 24.0), 0.12)
-    for m in re.finditer(r"pts_time:([0.9.]+)".replace("0.9", "0-9"), stderr):
+    for m in re.finditer(r"pts_time:([0-9.]+)", stderr):
         t = float(m.group(1))
         if t > 0.08 and (not cuts or (t - cuts[-1]) >= min_gap):
             cuts.append(round(t, 3))
